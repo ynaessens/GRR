@@ -3,7 +3,7 @@
  * editentree.php
  * script préparant le formulaire qui sera affiché par editentree.twig
  * Ce script fait partie de l'application GRR
- * Dernière modification : $Date: 2026-10-06 11:20$
+ * Dernière modification : $Date: 2026-11-27 15:20$
  * modifié pour afficher un sélecteur horaire au lieu de l'horloge
  * @author    Laurent Delineau & JeromeB & Yan Naessens & Daniel Antelme
  * @author    Eric Lemeur pour les champs additionnels de type checkbox
@@ -361,6 +361,7 @@ if (isset($id) && $id !=0) // édition d'une réservation existante
   $end_year = date('Y', $row['end_time']);
   $end_hour = date('H', $row['end_time']);
   $end_min  = date('i', $row['end_time']);
+  $end_time = $row['end_time'];
   $duration = $row['end_time']-$row['start_time'];
   $d['etype'] = $row['type'];
   $room_id = $row['room_id'];
@@ -644,8 +645,8 @@ else
 {
   //echo 'temps  ';var_dump($start_hour);echo '   ';var_dump($start_min);
   $minTime = str_pad($morningstarts, 2, 0, STR_PAD_LEFT).":00";
-  $end_time = mktime($eveningends,$eveningends_minutes,0,0,0,0) - $resolution;
-  $maxTime = date("H:i",$end_time);
+  $end = mktime($eveningends,$eveningends_minutes,0,0,0,0) - $resolution;
+  $maxTime = date("H:i",$end);
   if($maxTime == "00:00")
     $maxTime = "24:00";
   $hour = str_pad($start_hour, 2, 0, STR_PAD_LEFT);
@@ -727,7 +728,7 @@ else // sélection de l'heure ou du créneau de fin
   }
   else
   {
-    $end_time = mktime($hour,$minute,0,0,0,0) + $resolution;
+    $end_time = isset($end_time)? $end_time : mktime($hour,$minute,0,0,0,0) + $resolution;
     $end_hour = date("H",$end_time);
     $end_min = date("i",$end_time);
     $endTime = date("H:i",$end_time);
@@ -908,7 +909,7 @@ for ($da = 0; $da < 7; $da++)
   $d['day'.$wday] = day_name($wday);
 }
 
-if($periodiciteConfig == 1)
+if($periodiciteConfig == "y")
 {
 
   if ( ($edit_type == "series") || ($flag_periodicite == 'y') || ($copier == "copier"))
@@ -920,7 +921,6 @@ if($periodiciteConfig == 1)
   {
         $d['periodiciteAttache'] = 1 ;
     $d['repHTML'] = "";
-    //echo "<p><b>".get_vocab('periodicite_associe').get_vocab('deux_points')."</b></p>\n";
     if ($rep_type == 2)
       $affiche_period = get_vocab($weeklist[$rep_num_weeks]);
     else

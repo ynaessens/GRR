@@ -240,7 +240,7 @@
 			<div class='col-sm-6 col-xs-12'>
 				{% if d.periodiciteAttache == 0 %}
 
-					{% if settings.periodicite == 1 %}
+					{% if settings.periodicite == "y" %}
 					<div id="ouvrir" class="CC">
 						<input type="button" class="btn btn-primary" value="{{trad.click_here_for_series_open|raw}}" onclick="clicMenu(1);check_5();" />
             		</div>
